@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>FRATER LOS YESCAS - Grupo de Amigos</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    :root {
+      --color-bg: #050816;
+      --color-card: #0f172a;
+      --color-accent: #22c55e;
+      --color-accent-soft: rgba(34, 197, 94, 0.15);
+      --color-text: #e5e7eb;
+      --color-muted: #9ca3af;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #1e293b, #020617);
+      color: var(--color-text);
+      min-height: 100vh;
+    }
+
+    header {
+      padding: 24px 20px;
+      border-bottom: 1px solid #1f2937;
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(3, 7, 18, 0.9);
+    }
+
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 0, #4ade80, #22c55e, #16a34a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      color: #022c22;
+      font-size: 18px;
+    }
+
+    .logo-text {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    nav {
+      display: flex;
+      gap: 18px;
+      font-size: 14px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    nav a {
+      color: var(--color-muted);
+      text-decoration: none;
+      position: relative;
+      padding-bottom: 2px;
+    }
+
+    nav a:hover {
+      color: #fff;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: var(--color-accent);
+      transition: width 0.2s ease;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 30px auto 40px;
+      padding: 0 16px 40px;
+    }
+
+    /* HERO */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1.4fr);
+      gap: 30px;
+      align-items: center;
+      margin-bottom: 32px;
+    }
+
+    .hero-title {
+      font-size: 34px;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .hero-title span {
+      color: var(--color-accent);
+    }
+
+    .hero-subtitle {
+      font-size: 15px;
+      color: var(--color-muted);
+      margin-bottom: 20px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border-radius: 999px;
+      padding: 10px 18px;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-primary {
+      background: var(--color-accent);
+      color: #022c22;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--color-text);
+      border: 1px solid #374151;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--color-accent-soft);
+      color: var(--color-accent);
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    .hero-card {
+      background: radial-gradient(circle at 0 0, #22c55e10, #020617);
+      border-radius: 18px;
+      padding: 18px;
+      border: 1px solid #1f2937;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.7);
+    }
+
+    .hero-card-title {
+      font-size: 14px;
+      color: var(--color-muted);
+      margin-bottom: 4px;
+    }
+
+    .hero-card-main {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .hero-card-list {
+      list-style: none;
+      font-size: 13px;
+      color: var(--color-muted);
+      display: grid;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    /* SECCIONES GENÉRICAS */
+    .section {
+      margin-top: 24px;
+    }
+
+    .section-title {
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+
+    .section-description {
+      font-size: 14px;
+      color: var(--color-muted);
+      margin-bottom: 14px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--color-card);
+      border-radius: 14px;
+      padding: 16px;
+      border: 1px solid #1f2937;
+    }
+
+    .card-title {
+      font-size: 15px;
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .card-tag {
+      font-size: 11px;
+      color: var(--color-accent);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 13px;
+      color: var(--color-muted);
+    }
+
+    /* CONTACTO / FORMULARIOS */
+    .contact {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 20px;
+      margin-top: 24px;
+    }
+
+    .contact form {
+      display: grid;
+      gap: 10px;
+    }
+
+    label {
+      font-size: 13px;
+      color: var(--color-muted);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid #1f2937;
+      background: #020617;
+      color: var(--color-text);
+      font-size: 13px;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--color-muted);
+      padding: 16px 10px 24px;
+      border-top: 1px solid #111827;
+      background: #020617;
+    }
+
+    @media (max-width: 800px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .contact {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero-title {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-circle">FY</div>
+        <div class="logo-text">FRATER LOS YESCAS</div>
+      </div>
+      <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#eventos">Eventos</a>
+        <a href="#cuentas">Cuentas</a>
+        <a href="#ideas">Ideas</a>
+        <a href="#quejas">Quejas</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="inicio" class="hero">
+      <div>
+        <div class="badge">👥 Grupo de amigos</div>
+        <h1 class="hero-title">
+          FRATER LOS YESCAS<br />
+          <span>la base oficial del grupo</span>
+        </h1>
+        <p class="hero-subtitle">
+          Aquí organizamos eventos, quedadas, cuentas, quejas y buenas ideas.
+          Una página para tener todo claro, sin perder el “buen rollo Yescas”.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary">Crear un nuevo evento</button>
+          <button class="btn btn-outline">Ver próximas reuniones</button>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-card-title">Resumen rápido</div>
+        <div class="hero-card-main">¿Para qué sirve esta página?</div>
+        <ul class="hero-card-list">
+          <li>• Apuntar <strong>eventos y reuniones</strong> del grupo.</li>
+          <li>• Registrar <strong>cuentas</strong>: quién puso qué, gastos y pagos.</li>
+          <li>• Dejar <strong>quejas, ideas y propuestas</strong> sin liarla en el chat.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- EVENTOS Y REUNIONES -->
+    <section id="eventos" class="section">
+      <h2 class="section-title">Eventos y reuniones</h2>
+      <p class="section-description">
+        Aquí van las quedadas oficiales: fiestas, cenas, viajes, partidos, lo que sea.
+        Se pueden anotar detalles, responsables y quién confirma asistencia.
+      </p>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-tag">Próximo evento</div>
+          <div class="card-title">Reunión FRATER</div>
+          <p>
+            Fecha, hora y lugar de la próxima reunión para hablar de planes,
+            cuentas y novedades del grupo.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-tag">Ejemplo</div>
+          <div class="card-title">Cena de hermanos</div>
+          <p>
+            Cena tranquila (más o menos), para ponerse al día, hacer bromas y
+            cerrar ideas pendientes. Cada uno puede apuntarse aquí.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-tag">Viajes / salidas</div>
+          <div class="card-title">Salida de fin de semana</div>
+          <p>
+            Lugar, precio aproximado, quién conduce y quién lleva la música.
+            Todo lo que siempre se pregunta cien veces en el grupo.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CUENTAS DEL GRUPO -->
+    <section id="cuentas" class="section">
+      <h2 class="section-title">Cuentas FRATER</h2>
+      <p class="section-description">
+        Zona para controlar gastos del grupo: bote común, pagos de eventos,
+        quién debe y quién ya está al día.
+      </p>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-tag">Bote general</div>
+          <div class="card-title">Resumen de saldo</div>
+          <p>
+            Aquí se puede apuntar cuánto hay en el bote, quién ha puesto dinero
+            y cuánto queda después de cada evento.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-tag">Ejemplo de registro</div>
+          <div class="card-title">Evento: Cena FRATER</div>
+          <p>
+            Total: 120€ · Pagó: Andres.  
+            Pendiente: repartir entre todos y anotar quién ya ha pagado.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-tag">Transparencia</div>
+          <div class="card-title">Normas de cuentas</div>
+          <p>
+            1) Todo gasto se apunta aquí.  
+            2) Nada se paga “a medias” sin quedar claro.  
+            3) Menos dramas, más claridad.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- IDEAS Y PROPUESTAS -->
+    <section id="ideas" class="section">
+      <h2 class="section-title">Ideas y propuestas</h2>
+      <p class="section-description">
+        Espacio para que cualquiera pueda lanzar ideas de planes, mejoras del grupo
+        o proyectos locos que se puedan hacer juntos.
+      </p>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-tag">Plan</div>
+          <div class="card-title">Nueva actividad</div>
+          <p>
+            Torneo, viaje, juego, reto, lo que sea.  
+            Aquí se describe la idea y se ve quién se apunta.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-tag">Mejora</div>
+          <div class="card-title">Organización del grupo</div>
+          <p>
+            Propuestas para mejorar cómo se organizan las quedadas, las cuentas
+            o la comunicación del grupo.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-tag">Proyectos</div>
+          <div class="card-title">Algo grande</div>
+          <p>
+            Viaje largo, fiesta grande, camisetas FRATER…  
+            Sitio ideal para escribir la idea y lo que haría falta.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUEJAS Y SUGERENCIAS -->
+    <section id="quejas" class="section">
+      <h2 class="section-title">Quejas y sugerencias</h2>
+      <p class="section-description">
+        Porque a veces algo molesta, se repite o se puede mejorar.  
+        Mejor escribirlo aquí con calma que liarla en el grupo de WhatsApp.
+      </p>
+
+      <div class="contact">
+        <form>
+          <div>
+            <label for="tipo-queja">Tipo</label>
+            <select id="tipo-queja">
+              <option value="queja">Queja</option>
+              <option value="sugerencia">Sugerencia</option>
+              <option value="felicitacion">Felicitación</option>
+            </select>
+          </div>
+          <div>
+            <label for="autor">Tu nombre</label>
+            <input id="autor" type="text" placeholder="Opcional o apodo" />
+          </div>
+          <div>
+            <label for="mensaje-queja">Mensaje</label>
+            <textarea id="mensaje-queja" placeholder="Explica qué pasa o qué propones."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Enviar (simulado)</button>
+        </form>
+
+        <div class="card">
+          <div class="card-title">Cómo usar esta sección</div>
+          <p style="margin-top:6px;">
+            Esta página no envía aún los datos a ningún sitio, pero sirve como
+            guía para que, en el futuro, se pueda conectar a un formulario real
+            (Google Forms, correo, Notion, etc.).
+          </p>
+          <p style="margin-top:8px; font-size:13px; color:var(--color-muted);">
+            Idea: crear un “delegado de quejas FRATER” que revise cada cierto
+            tiempo lo que se apunte aquí.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO / INFO -->
+    <section id="contacto" class="section">
+      <h2 class="section-title">Contacto y enlaces del grupo</h2>
+      <p class="section-description">
+        Información básica para que cualquier miembro sepa cómo entrar al grupo,
+        escribir a los organizadores o ver redes sociales.
+      </p>
+
+      <div class="contact">
+        <div class="card">
+          <div class="card-title">Datos del grupo</div>
+          <ul style="margin-top:8px; font-size:13px; color:var(--color-muted); line-height:1.7;">
+            <li>📍 Zona: (escribe aquí vuestra ciudad o barrio)</li>
+            <li>📱 Grupo WhatsApp: enlace aquí</li>
+            <li>📸 Instagram / TikTok: @frater_los_yescas (ejemplo)</li>
+            <li>🕒 Horario típico de quedadas: fines de semana / noches</li>
+          </ul>
+        </div>
+
+        <form>
+          <div>
+            <label for="nombre-contacto">Tu nombre</label>
+            <input id="nombre-contacto" type="text" placeholder="Nombre o apodo" />
+          </div>
+          <div>
+            <label for="motivo">Motivo</label>
+            <input id="motivo" type="text" placeholder="Alta en el grupo, dudas, etc." />
+          </div>
+          <div>
+            <label for="mensaje-contacto">Mensaje</label>
+            <textarea id="mensaje-contacto" placeholder="Escribe tu mensaje para los administradores."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Enviar mensaje (simulado)</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2025 · FRATER LOS YESCAS. Grupo de amigos, buen rollo y cuentas claras.
+  </footer>
+</body>
+</html>
